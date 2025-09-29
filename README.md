@@ -1,46 +1,114 @@
-# Getting Started with Create React App
+# Projeto FastHotel 🏨 - [Backend/Frontend]
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Bem-vindo ao repositório do **[Backend/Frontend]** do projeto FastHotel, um sistema de gerenciamento de hotelaria desenvolvido para fins acadêmicos.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## 📋 Sobre o Projeto
 
-### `yarn start`
+O FastHotel é uma aplicação completa que permite o gerenciamento de hóspedes, quartos, reservas e pagamentos, além de fornecer um dashboard com analytics para mineração de dados.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+Este repositório contém o **[Backend da aplicação, desenvolvido em Node.js com Express e PostgreSQL / Frontend da aplicação, desenvolvido em React]**.
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+* **Link para o repositório do Backend:** https://github.com/MarcusGiordani/fasthotel-api
+* **Link para o repositório do Frontend:** https://github.com/MarcusGiordani/fasthotel-app
 
-### `yarn test`
+---
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## 🛠️ Tecnologias Utilizadas
 
-### `yarn build`
+* **Frontend:** React, TypeScript, Styled-Components
+* **Backend:** Node.js, Express.js, PostgreSQL
+* **Gerenciador de Pacotes:** Yarn
+* **Autenticação:** JWT (JSON Web Tokens)
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+---
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## ⚙️ Pré-requisitos
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Antes de começar, você vai precisar ter as seguintes ferramentas instaladas em sua máquina:
+* [**Node.js**](https://nodejs.org/en/) (versão 16 ou superior)
+* [**Yarn**](https://classic.yarnpkg.com/en/docs/install/) (gerenciador de pacotes)
+* [**PostgreSQL**](https://www.postgresql.org/download/) (banco de dados)
+* [**pgAdmin**](https://www.pgadmin.org/download/) (ou outro cliente de sua preferência para gerenciar o banco de dados)
+* [**Git**](https://git-scm.com/downloads) (para controle de versão)
 
-### `yarn eject`
+---
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+## 🚀 Como Executar o Projeto
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Siga os passos abaixo para configurar e rodar o projeto localmente. **É necessário ter o Backend e o Frontend rodando ao mesmo tempo.**
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+### 1. Configuração do Backend (`fasthotel-api`)
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+```bash
+# Clone o repositório do backend
+git clone [https://github.com/MarcusGiordani/fasthotel-api.git](https://github.com/MarcusGiordani/fasthotel-api.git)
 
-## Learn More
+# Navegue até a pasta do projeto
+cd fasthotel-api
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+# Instale as dependências com Yarn
+yarn install
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Configuração do Banco de Dados:
+
+Inicie o serviço do PostgreSQL em sua máquina.
+
+Utilizando o pgAdmin, crie um novo banco de dados chamado fasthotel_db.
+
+Execute os scripts SQL do projeto para criar as tabelas necessárias.
+
+Variáveis de Ambiente:
+
+Na raiz do projeto backend (fasthotel-api), crie um arquivo chamado .env.
+
+Preencha o arquivo .env com suas credenciais do banco de dados e uma chave secreta para o JWT:
+
+DB_USER=seu_usuario_postgres
+DB_HOST=localhost
+DB_DATABASE=fasthotel_db
+DB_PASSWORD=sua_senha_postgres
+DB_PORT=5432
+JWT_SECRET=crie_uma_chave_secreta_aqui
+Iniciando o Servidor Backend:
+
+Bash
+
+# Para iniciar o servidor
+yarn start
+O servidor backend estará rodando em http://localhost:5000 (ou a porta que você configurou).
+
+```
+
+### 2. Configuração do Frontend (fasthotel-app)
+```Bash
+
+# Em um novo terminal, clone o repositório do frontend
+git clone [https://github.com/MarcusGiordani/fasthotel-app.git](https://github.com/MarcusGiordani/fasthotel-app.git)
+
+# Navegue até a pasta do projeto
+cd fasthotel-app
+
+# Instale as dependências com Yarn
+yarn install
+
+Variáveis de Ambiente:
+
+Na raiz do projeto frontend (fasthotel-app), crie um arquivo chamado .env.
+
+Adicione a seguinte linha, apontando para a URL do seu backend:
+
+REACT_APP_API_URL=http://localhost:5000/api
+Iniciando a Aplicação React:
+
+Bash
+
+# Para iniciar a aplicação
+yarn start
+A aplicação estará disponível em http://localhost:3000.
+
+```
+
+📖 Uso
+Após iniciar o frontend e o backend, acesse http://localhost:3000 no seu navegador. Você pode se registrar ou usar um usuário existente para fazer login e explorar as funcionalidades do sistema.
